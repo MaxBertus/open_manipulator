@@ -1,0 +1,220 @@
+<?xml version="1.0"?>
+
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="open_manipulator_x" params="prefix=''">
+
+    <xacro:property
+      name="meshes_file_direction"
+      value="package://open_manipulator_description/meshes/scara"/>
+
+    <link name="${prefix}link1">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="${meshes_file_direction}/link1.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name="grey">
+          <color rgba="0.2 0.2 0.2 1"/>
+        </material>
+      </visual>
+
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="${meshes_file_direction}/link1.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+      </collision>
+
+       <inertial>
+        <origin xyz="0.02443 0.0 -0.00043" />
+        <mass value="0.14615" />
+        <inertia ixx="3.229951e-05"   ixy="0.0"          ixz="-9.3402e-07"
+                                      iyy="4.889116e-05" iyz="0.0"
+                                                          izz="4.564155e-05"/>
+      </inertial>
+    </link>
+
+    <joint name="${prefix}joint1" type="revolute">
+      <parent link="${prefix}link1"/>
+      <child link="${prefix}link2"/>
+      <origin xyz="0.0685 0 0" rpy="0 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit velocity="4.8" effort="1000" lower="${-pi}" upper="${pi}" />
+      <dynamics damping="0.1"/>
+    </joint>
+
+    <link name="${prefix}link2">
+      <visual>
+        <origin xyz="0 0 0.0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="${meshes_file_direction}/link2.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name="grey">
+          <color rgba="0.2 0.2 0.2 1"/>
+        </material>
+      </visual>
+
+      <collision>
+        <origin xyz="0 0 0.0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="${meshes_file_direction}/link2.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+      </collision>
+
+      <inertial>
+        <origin xyz="0.05368 0.0 0.00035" rpy="0 0 0"/>
+        <mass value="0.13133"/>
+        <inertia ixx="2.336004e-05" ixy="0.0"           ixz="-1.9977e-07"
+                                    iyy="4.962467e-05"  iyz="0.0"
+                                                        izz="4.306388e-05"/>
+      </inertial>
+    </link>
+
+    <joint name="${prefix}joint2" type="revolute">
+      <parent link="${prefix}link2"/>
+      <child link="${prefix}link3"/>
+      <origin xyz="0.0685 0 0" rpy="0 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit velocity="4.8" effort="1000" lower="${-1.5}" upper="${1.5}" />
+      <dynamics damping="0.1"/>
+    </joint>
+
+    <link name="${prefix}link3">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="${meshes_file_direction}/link3.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name="grey">
+          <color rgba="0.2 0.2 0.2 1"/>
+        </material>
+      </visual>
+
+      <collision>
+        <origin xyz="0 0 0.0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="${meshes_file_direction}/link3.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+      </collision>
+
+      <inertial>
+        <origin xyz="0.05368 0.0 0.00035" rpy="0 0 0"/>
+        <mass value="0.13133"/>
+        <inertia ixx="2.336004e-05" ixy="0.0"           ixz="-1.9977e-07"
+                                    iyy="4.962467e-05"  iyz="0.0"
+                                                        izz="4.306388e-05"/>
+      </inertial>
+    </link>
+
+    <joint name="${prefix}joint3" type="revolute">
+      <parent link="${prefix}link3"/>
+      <child link="${prefix}link4"/>
+      <origin xyz="0.0685 0 0" rpy="0 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit velocity="4.8" effort="1000" lower="${-1.5}" upper="${1.4}" />
+      <dynamics damping="0.1"/>
+    </joint>
+
+    <link name="${prefix}link4">
+      <visual>
+        <origin xyz="0 0 0.0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="${meshes_file_direction}/link4.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name="grey">
+          <color rgba="0.2 0.2 0.2 1"/>
+        </material>
+      </visual>
+
+      <collision>
+        <origin xyz="0 0 0.0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="${meshes_file_direction}/link4.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+      </collision>
+
+      <inertial>
+        <origin xyz="0.05368 0.0 0.00035" rpy="0 0 0"/>
+        <mass value="0.13133"/>
+        <inertia ixx="2.336004e-05" ixy="0.0"           ixz="-1.9977e-07"
+                                    iyy="4.962467e-05"  iyz="0.0"
+                                                        izz="4.306388e-05"/>
+      </inertial>
+    </link>
+
+    <joint name="${prefix}joint4" type="revolute">
+      <parent link="${prefix}link4"/>
+      <child link="${prefix}link5"/>
+      <origin xyz="0.0685 0 0" rpy="0 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit velocity="4.8" effort="1000" lower="${-1.7}" upper="${1.97}" />
+      <dynamics damping="0.1"/>
+    </joint>
+
+    <link name="${prefix}link5">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="${meshes_file_direction}/link5.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name="grey">
+          <color rgba="0.2 0.2 0.2 1"/>
+        </material>
+      </visual>
+
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="${meshes_file_direction}/link5.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+      </collision>
+
+      <inertial>
+        <origin xyz="0.05541 -0.00063 0.00034" rpy="0 0 0"/>
+        <mass value="0.13790"/>
+        <inertia ixx="2.554913e-05" ixy="2.85674e-06"  ixz="-1.1955e-07"
+                                    iyy="6.461478e-05" iyz="-2.921e-08"
+                                                      izz="5.819669e-05"/>
+      </inertial>
+    </link>
+
+    <joint name="${prefix}gripper_joint" type="revolute">
+      <parent link="${prefix}link5"/>
+      <child link="${prefix}gripper_link"/>
+      <origin xyz="0.0685 0 0" rpy="0 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit velocity="4.8" effort="1000" lower="2.915" upper="3.875" />
+      <dynamics damping="0.1"/>
+    </joint>
+
+    <link name="${prefix}gripper_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="${meshes_file_direction}/gripper.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name="grey">
+          <color rgba="0.2 0.2 0.2 1"/>
+        </material>
+      </visual>
+
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="${meshes_file_direction}/gripper.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+      </collision>
+
+      <inertial>
+        <origin xyz="0.03815 0.0068 -0.0005" rpy="0 0 0"/>
+        <mass value="0.00849"/>
+        <inertia ixx="4.28409e-06"  ixy="2.10335e-06" ixz="0.0"
+                                    iyy="8.46166e-06" iyz="0.0"
+                                                      izz="6.87656e-06"/>
+      </inertial>
+    </link>
+
+  </xacro:macro>
+
+</robot>
