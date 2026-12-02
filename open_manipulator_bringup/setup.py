@@ -36,6 +36,7 @@ setup(
             glob('config/omx_l_leader_ai/*')),
         (os.path.join('share', package_name, 'worlds'), glob('worlds/*')),
         (os.path.join('share', package_name), ['open-manipulator-cdc.rules']),
+        (os.path.join('share', package_name, 'config/scara'), glob('config/scara/*')),
 
     ],
     install_requires=['setuptools'],

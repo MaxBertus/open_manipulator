@@ -30,6 +30,7 @@ setup(
             'omy_3m_teleop = open_manipulator_teleop.omy_3m_teleop:main',
             'omy_f3m_teleop = open_manipulator_teleop.omy_f3m_teleop:main',
             'omx_f_teleop = open_manipulator_teleop.omx_f_teleop:main',
+            'scara_teleop = open_manipulator_teleop.scara_teleop:main',
         ],
     },
 )

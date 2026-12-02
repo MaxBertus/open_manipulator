@@ -58,7 +58,7 @@ def generate_launch_description():
         ),
         DeclareLaunchArgument(
             'port_name',
-            default_value='/dev/ttyACM0',
+            default_value='/dev/ttyUSB0',
             description='Port name for hardware connection.',
         ),
         DeclareLaunchArgument(
@@ -68,7 +68,7 @@ def generate_launch_description():
         ),
         DeclareLaunchArgument(
             'ros2_control_type',
-            default_value='scara',
+            default_value='scara_position',
             description='Type of ros2_control',
         ),
         DeclareLaunchArgument(

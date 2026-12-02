@@ -38,7 +38,7 @@
     <joint name="${prefix}joint1" type="revolute">
       <parent link="${prefix}link1"/>
       <child link="${prefix}link2"/>
-      <origin xyz="0.0685 0 0" rpy="0 0 0"/>
+      <origin xyz="0.03925 0 0" rpy="0 0 0"/>
       <axis xyz="0 0 1"/>
       <limit velocity="4.8" effort="1000" lower="${-pi}" upper="${pi}" />
       <dynamics damping="0.1"/>
@@ -184,7 +184,7 @@
       <child link="${prefix}gripper_link"/>
       <origin xyz="0.0685 0 0" rpy="0 0 0"/>
       <axis xyz="0 0 1"/>
-      <limit velocity="4.8" effort="1000" lower="2.915" upper="3.875" />
+      <limit velocity="4.8" effort="1000" lower="-0.24" upper="0.70" />
       <dynamics damping="0.1"/>
     </joint>
 
