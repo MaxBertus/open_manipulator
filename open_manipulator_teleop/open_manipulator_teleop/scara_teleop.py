@@ -67,7 +67,7 @@ class KeyboardController(Node):
         self.joint_received = False
 
         self.max_delta = 0.02
-        self.gripper_delta = 0.002
+        self.gripper_delta = 0.02
         self.last_command_time = time.time()
         self.command_interval = 0.02
 
@@ -77,6 +77,9 @@ class KeyboardController(Node):
         self.rate = self.create_rate(10)
 
     def joint_state_callback(self, msg):
+        if self.joint_received:
+            return 
+
         if set(self.arm_joint_names).issubset(set(msg.name)):
             for i, joint in enumerate(self.arm_joint_names):
                 index = msg.name.index(joint)
@@ -159,32 +162,32 @@ class KeyboardController(Node):
                         self.arm_joint_positions[0] = new_pos
                     elif key == '2':
                         new_pos = min(
-                            self.arm_joint_positions[1] + self.max_delta, 1.5
+                            self.arm_joint_positions[1] + self.max_delta, 1.4
                         )
                         self.arm_joint_positions[1] = new_pos
                     elif key == 'w':
                         new_pos = max(
-                            self.arm_joint_positions[1] - self.max_delta, -1.5
+                            self.arm_joint_positions[1] - self.max_delta, -1.4
                         )
                         self.arm_joint_positions[1] = new_pos
                     elif key == '3':
                         new_pos = min(
-                            self.arm_joint_positions[2] + self.max_delta, 1.5
+                            self.arm_joint_positions[2] + self.max_delta, 1.4
                         )
                         self.arm_joint_positions[2] = new_pos
                     elif key == 'e':
                         new_pos = max(
-                            self.arm_joint_positions[2] - self.max_delta, -1.5
+                            self.arm_joint_positions[2] - self.max_delta, -1.4
                         )
                         self.arm_joint_positions[2] = new_pos
                     elif key == '4':
                         new_pos = min(
-                            self.arm_joint_positions[3] + self.max_delta, 1.5
+                            self.arm_joint_positions[3] + self.max_delta, 1.4
                         )
                         self.arm_joint_positions[3] = new_pos
                     elif key == 'r':
                         new_pos = max(
-                            self.arm_joint_positions[3] - self.max_delta, -1.5
+                            self.arm_joint_positions[3] - self.max_delta, -1.4
                         )
                         self.arm_joint_positions[3] = new_pos
                     elif key == 'o':  # Open gripper

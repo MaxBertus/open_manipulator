@@ -129,7 +129,10 @@
         <state_interface name="Present Position"/>
         <state_interface name="Present Velocity"/>
         <state_interface name="Present Current"/>
-        <param name="Operating Mode">3</param>
+        <param name="Operating Mode">5</param>
+        <param name="Current Limit">300</param>
+        <param name="Goal Current">300</param>
+        <param name="Shutdown">21</param>
         <param name="Position P Gain">800</param>
         <param name="Position I Gain">100</param>
         <param name="Position D Gain">100</param>
