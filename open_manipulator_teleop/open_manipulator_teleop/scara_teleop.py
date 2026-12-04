@@ -61,8 +61,8 @@ class KeyboardController(Node):
         ]
 
         self.gripper_position = 0.0
-        self.gripper_max = 0.4
-        self.gripper_min = -0.24
+        self.gripper_max = 0.7  
+        self.gripper_min = -0.15
 
         self.joint_received = False
 

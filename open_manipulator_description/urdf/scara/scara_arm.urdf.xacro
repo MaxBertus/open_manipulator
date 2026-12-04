@@ -184,7 +184,7 @@
       <child link="${prefix}gripper_link"/>
       <origin xyz="0.0685 0 0" rpy="0 0 0"/>
       <axis xyz="0 0 1"/>
-      <limit velocity="4.8" effort="1000" lower="-0.24" upper="0.70" />
+      <limit velocity="4.8" effort="1000" lower="-0.20" upper="0.65" />
       <dynamics damping="0.1"/>
     </joint>
 

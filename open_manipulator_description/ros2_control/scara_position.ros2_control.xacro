@@ -73,6 +73,8 @@
         <param name="Profile Acceleration">10</param>
         <param name="Drive Mode">4</param>
         <param name="Return Delay Time">0</param>
+        <param name="Min Position Limit">1024</param>
+        <param name="Max Position Limit">3072</param>
       </gpio>
       <gpio name="dxl2">
         <param name="type">dxl</param>
@@ -89,6 +91,8 @@
         <param name="Profile Acceleration">10</param>
         <param name="Drive Mode">4</param>
         <param name="Return Delay Time">0</param>
+        <param name="Min Position Limit">1024</param>
+        <param name="Max Position Limit">3072</param>
       </gpio>
       <gpio name="dxl3">
         <param name="type">dxl</param>
@@ -105,6 +109,8 @@
         <param name="Profile Acceleration">10</param>
         <param name="Drive Mode">4</param>
         <param name="Return Delay Time">0</param>
+        <param name="Min Position Limit">1024</param>
+        <param name="Max Position Limit">3072</param>
       </gpio>
       <gpio name="dxl4">
         <param name="type">dxl</param>
@@ -121,6 +127,8 @@
         <param name="Profile Acceleration">10</param>
         <param name="Drive Mode">4</param>
         <param name="Return Delay Time">0</param>
+        <param name="Min Position Limit">1024</param>
+        <param name="Max Position Limit">3072</param>
       </gpio>
       <gpio name="dxl5">
         <param name="type">dxl</param>
@@ -133,13 +141,15 @@
         <param name="Current Limit">300</param>
         <param name="Goal Current">300</param>
         <param name="Shutdown">21</param>
-        <param name="Position P Gain">800</param>
-        <param name="Position I Gain">100</param>
-        <param name="Position D Gain">100</param>
+        <param name="Position P Gain">600</param>
+        <param name="Position I Gain">0</param>
+        <param name="Position D Gain">4000</param>
         <param name="Profile Velocity">20</param>
         <param name="Profile Acceleration">10</param>
         <param name="Drive Mode">4</param>
         <param name="Return Delay Time">0</param>
+        <param name="Min Position Limit">1900</param>
+        <param name="Max Position Limit">3500</param>
       </gpio>
 
     </ros2_control>
